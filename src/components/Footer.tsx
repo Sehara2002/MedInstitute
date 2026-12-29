@@ -1,3 +1,4 @@
+import { LMS_PORTAL_URL } from "@/lib/lmsPortal";
 import Link from "next/link";
 import Image from "next/image";
 import { MapPin, Phone, Mail, ArrowUpRight } from "lucide-react";
@@ -17,7 +18,7 @@ const studentLinks = [
     { href: "/signup", label: "Create a free account" },
     { href: "/login", label: "Student login" },
     { href: "/dashboard", label: "My dashboard" },
-    { href: "https://lms.mrcgpfasttrack.com", label: "LMS Portal" },
+    { href: LMS_PORTAL_URL, label: "LMS Portal" },
 ];
 
 export function Footer() {

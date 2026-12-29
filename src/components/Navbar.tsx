@@ -1,5 +1,6 @@
 "use client";
 
+import { LMS_PORTAL_URL } from "@/lib/lmsPortal";
 import Link from "next/link";
 import { Menu, X, User, LogOut, LayoutDashboard, Phone, Mail, ChevronDown, GraduationCap } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -9,7 +10,6 @@ import { cn } from "@/lib/utils";
 import Logo from "@/app/logo.png";
 import Image from "next/image";
 
-const LMS_URL = "https://lms.mrcgpfasttrack.com";
 
 const navLinks = [
     { href: "/", label: "Home" },
@@ -99,7 +99,7 @@ export function Navbar() {
 
                         <div className="hidden items-center gap-2 xl:flex">
                             <Link
-                                href={LMS_URL}
+                                href={LMS_PORTAL_URL}
                                 className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl border border-medical-green-200 bg-medical-green-50 px-3.5 py-2 text-sm font-semibold text-medical-green-800 transition-colors hover:bg-medical-green-100"
                             >
                                 <GraduationCap className="h-4 w-4" aria-hidden="true" />
@@ -215,7 +215,7 @@ export function Navbar() {
                                 </Link>
                             ))}
                             <Link
-                                href={LMS_URL}
+                                href={LMS_PORTAL_URL}
                                 className="mt-2 flex items-center justify-center gap-2 rounded-xl border border-medical-green-200 bg-medical-green-50 px-4 py-3 text-sm font-semibold text-medical-green-800"
                                 onClick={() => setIsOpen(false)}
                             >
