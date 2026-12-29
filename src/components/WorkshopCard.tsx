@@ -94,6 +94,9 @@ export function WorkshopCard({ workshop }: WorkshopCardProps) {
           <span className="text-xs text-ink-500 uppercase font-semibold tracking-wider block">Workshop Fee</span>
           <span className="font-display text-2xl font-extrabold text-medical-green-700">{formatFee(workshop.price, workshop.currencyCode)}</span>
           {workshop.price > 0 && <span className="text-xs text-ink-500"> per seat</span>}
+          {workshop.lmsCharge && (
+            <span className="block text-xs text-ink-500">+ {formatFee(workshop.lmsCharge.amount, workshop.currencyCode)} LMS charge</span>
+          )}
         </div>
       </div>
 

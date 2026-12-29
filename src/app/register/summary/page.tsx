@@ -3,6 +3,7 @@ import { Suspense, useEffect, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { PriceBreakdown } from "@/components/PriceBreakdown";
 import { GlassCard } from "@/components/GlassCard";
 import { showGatewayPaymentPage } from "@/lib/gatewayCheckout";
 import Image from "next/image";
@@ -141,21 +142,16 @@ function SummaryContent() {
                     <span className="font-semibold block">{priceNotice.message}</span>
                     <span className="text-amber-800">
                       Previous amount: LKR {priceNotice.previousAmount.toLocaleString()} · New amount: LKR{" "}
-                      {Number(reg.amount).toLocaleString()}
+                      {Number(reg.totalAmount).toLocaleString()}
                     </span>
                   </div>
                 </div>
               )}
 
               {/* Total Payable Card */}
-              <div className="p-4 rounded-xl bg-emerald-50/50 border border-emerald-200/60 flex items-center justify-between">
-                <div>
-                  <span className="text-xs font-bold text-slate-700 block">Tuition Payable</span>
-                  <span className="text-[11px] text-slate-500">Processed in Sri Lankan Rupees</span>
-                </div>
-                <div className="text-xl sm:text-2xl font-black text-emerald-700">
-                  {typeof reg.amount === "number" ? `LKR ${reg.amount.toLocaleString()}` : reg.amount}
-                </div>
+              <div className="p-4 rounded-xl bg-emerald-50/50 border border-emerald-200/60">
+                <PriceBreakdown feeLabel="Course fee" fee={reg.amount} charge={reg.lmsCharge} currencyCode={reg.currencyCode} />
+                <p className="text-xs text-slate-500 mt-3">Processed in Sri Lankan Rupees</p>
               </div>
 
               {/* Primary Action: Live Card Payment */}

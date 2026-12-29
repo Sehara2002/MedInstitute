@@ -46,6 +46,6 @@ export async function POST(req: NextRequest) {
     session: { id: sessionId },
     checkoutScriptUrl,
     orderId: registration.orderId,
-    amount: registration.amount,
+    amount: registration.totalAmount ?? registration.amount,
   });
 }
