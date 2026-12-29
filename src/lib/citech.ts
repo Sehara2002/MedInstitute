@@ -8,6 +8,7 @@
 
 import { courseContent, toCourseId, parseCourseId, type Course, type CourseFee } from "@/data/courses";
 import { lmsFetch, lmsOrigin } from "@/lib/lms";
+import { readLmsCharge } from "@/lib/lmsCharge";
 
 const DEFAULT_GATEWAY_CURRENCY = "LKR";
 
@@ -48,6 +49,8 @@ interface PublicCourse {
     modules: { moduleName: string; moduleOrder: number }[];
     /** The running limited-time offer; absent on older catalogues */
     offer?: { label: string | null; startsAt: string; endsAt: string } | null;
+    /** Checked by readLmsCharge; absent on older catalogues */
+    lmsCharge?: unknown;
     /**
      * price         - what a student registering now pays (the offer price while one runs)
      * originalPrice - the usual price; offerPrice - set only while an offer lowers this option
@@ -190,6 +193,7 @@ function toCourse(course: PublicCourse, backendOrigin: string): Course {
         offer: offer && fees.some((f) => f.originalAmount !== undefined) ? offer : null,
         currencyCode,
         fees,
+        lmsCharge: fees.length > 0 ? readLmsCharge(course.lmsCharge) : null,
         acceptsOnlinePayment: !course.isFree && fees.length > 0 && currencyCode === gatewayCurrency(),
         curriculum: [...course.modules].sort((a, b) => a.moduleOrder - b.moduleOrder).map((m) => m.moduleName),
         targetAudience: course.whoCanApply,

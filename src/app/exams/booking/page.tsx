@@ -1,12 +1,13 @@
 "use client";
 import { Suspense, useEffect, useState } from "react";
+import { PriceBreakdown } from "@/components/PriceBreakdown";
 import { useSearchParams } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { GlassCard } from "@/components/GlassCard";
-import { formatExamDate, formatExamTime, formatFee, getBooking, MockExamBooking, payForBooking } from "@/lib/mockExams";
+import { formatExamDate, formatExamTime, getBooking, MockExamBooking, payForBooking } from "@/lib/mockExams";
 
 /** Review the booking and go to the bank's payment page */
 function BookingSummary() {
@@ -66,7 +67,9 @@ function BookingSummary() {
                 <div className="text-sm text-gray-700"><span className="font-medium">Venue:</span> {booking.exam.venue}</div>
               </>
             )}
-            <div className="text-sm text-gray-700"><span className="font-medium">Amount:</span> {formatFee(booking.amount, booking.currencyCode)}</div>
+            <div className="p-4 rounded-xl bg-gray-50 border border-gray-200">
+              <PriceBreakdown feeLabel="Fee" fee={booking.amount} charge={booking.lmsCharge} currencyCode={booking.currencyCode} />
+            </div>
 
             {booking.status === "FAILED" && (
               <p className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-md p-3">

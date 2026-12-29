@@ -57,7 +57,7 @@ function ResultContent() {
             )}
             <div className="flex justify-between">
               <span className="text-gray-600">Amount paid</span>
-              <span className="font-semibold">{formatFee(booking.amount, booking.currencyCode)}</span>
+              <span className="font-semibold">{formatFee(booking.totalAmount ?? booking.amount, booking.currencyCode)}</span>
             </div>
           </div>
           {booking.workshop?.isOnline && (
