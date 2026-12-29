@@ -9,6 +9,7 @@
  * reads live in mockExams.server.ts.
  */
 
+import type { LmsCharge } from "@/lib/lmsCharge";
 import { showGatewayPaymentPage } from "@/lib/gatewayCheckout";
 
 /** The venue's time zone, used for every date and time shown */
@@ -22,6 +23,8 @@ export interface MockExam {
   venue: string;
   price: number;
   currencyCode: string;
+  /** Added to the price; null or absent when none applies */
+  lmsCharge?: LmsCharge | null;
   totalSlots: number;
   bookedSlots: number;
   availableSlots: number;
@@ -45,6 +48,9 @@ export interface MockExamBooking {
   phone: string | null;
   amount: number;
   currencyCode: string;
+  lmsCharge?: LmsCharge | null;
+  /** What the bank page asks for: the fee plus the LMS charge */
+  totalAmount?: number;
   slotNumber: number | null;
   paidAt: string | null;
   /** The guest has a personal session link (the link itself is only ever emailed) */

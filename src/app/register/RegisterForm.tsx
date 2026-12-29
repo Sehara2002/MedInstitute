@@ -1,4 +1,5 @@
 "use client";
+import { formatAmount } from "@/lib/lmsCharge";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import type { Course } from "@/data/courses";
@@ -156,6 +157,10 @@ export function RegisterForm({ courseItem }: Props) {
   const amountDisplay = useMemo(() => {
     return amount > 0 ? `${currency} ${amount.toLocaleString()}` : amountLabel || "0";
   }, [amount, amountLabel, currency]);
+
+  // The LMS charge is added to the chosen fee; the backend charges its own figures
+  const lmsCharge = amount > 0 ? courseItem?.lmsCharge ?? null : null;
+  const totalDisplay = lmsCharge ? formatAmount(amount + lmsCharge.amount, currency) : amountDisplay;
 
   // The usual price, shown struck through while a limited-time offer lowers the chosen option
   const selectedFee = courseItem?.fees.find((f) => f.key === selectedFeeKey);
@@ -987,10 +992,23 @@ export function RegisterForm({ courseItem }: Props) {
                   <span>Course Tuition Fee</span>
                   <span className="font-bold text-slate-900">{amountDisplay}</span>
                 </div>
-                <div className="flex items-center justify-between text-xs text-slate-700">
-                  <span>MRCGP LMS Student Portal Provisioning</span>
-                  <span className="font-semibold text-emerald-700">Included (Free)</span>
-                </div>
+                {lmsCharge ? (
+                  <div className="flex items-start justify-between gap-4 text-xs text-slate-700">
+                    <span>
+                      LMS charge
+                      <span className="block text-slate-500">
+                        US${lmsCharge.usd.toFixed(2)} at {formatAmount(lmsCharge.rate, currency)} per dollar. Covers the technical costs of
+                        running the online learning system.
+                      </span>
+                    </span>
+                    <span className="font-bold text-slate-900 whitespace-nowrap">{formatAmount(lmsCharge.amount, currency)}</span>
+                  </div>
+                ) : (
+                  <div className="flex items-center justify-between text-xs text-slate-700">
+                    <span>MRCGP LMS Student Portal Provisioning</span>
+                    <span className="font-semibold text-emerald-700">Included (Free)</span>
+                  </div>
+                )}
                 <div className="flex items-center justify-between text-xs text-slate-700">
                   <span>Lecture Recordings & Study Materials</span>
                   <span className="font-semibold text-emerald-700">Included</span>
@@ -998,11 +1016,11 @@ export function RegisterForm({ courseItem }: Props) {
 
                 <div className="pt-3 border-t border-emerald-200/60 flex items-center justify-between">
                   <div>
-                    <span className="text-xs font-bold text-slate-800 block">Total Tuition Payable Now</span>
+                    <span className="text-xs font-bold text-slate-800 block">Total Payable Now</span>
                     <span className="text-[11px] text-slate-500">Processed securely in Sri Lankan Rupees</span>
                   </div>
                   <div className="text-2xl font-black text-emerald-700">
-                    {amountDisplay}
+                    {totalDisplay}
                   </div>
                 </div>
               </div>
@@ -1052,11 +1070,11 @@ export function RegisterForm({ courseItem }: Props) {
                 <div>
                   <span className="text-xs font-semibold text-slate-500 block">Total Payable Now</span>
                   <span className="flex items-baseline gap-2">
-                    {originalDisplay && (
+                    {originalDisplay && !lmsCharge && (
                       <span className="text-sm font-semibold text-slate-400 line-through">{originalDisplay}</span>
                     )}
                     <span className={`text-xl font-black ${originalDisplay ? "text-rose-600" : "text-emerald-700"}`}>
-                      {amountDisplay}
+                      {totalDisplay}
                     </span>
                   </span>
                 </div>

@@ -4,6 +4,7 @@
 
 import { toCourseId } from "@/data/courses";
 import { lmsFetch } from "@/lib/lms";
+import { readLmsCharge, type LmsCharge } from "@/lib/lmsCharge";
 
 /** A registration as returned by the LMS backend */
 export interface BackendRegistration {
@@ -19,6 +20,9 @@ export interface BackendRegistration {
   email: string;
   phone: string | null;
   amount: number;
+  /** Absent on a backend from before the charge existed */
+  lmsCharge?: unknown;
+  totalAmount?: number;
   currencyCode: string;
   orderId: string | null;
   paidAt: string | null;
@@ -37,7 +41,11 @@ export interface Registration {
   course: string;
   courseId: string;
   feeKey: string;
+  /** The institute's fee */
   amount: number;
+  lmsCharge: LmsCharge | null;
+  /** What the bank page asks for: the fee plus the LMS charge */
+  totalAmount: number;
   currencyCode: string;
   status: "pending" | "paid" | "failed";
   orderId: string | null;
@@ -56,6 +64,8 @@ export function toRegistration(r: BackendRegistration): Registration {
     courseId: toCourseId(r.courseId),
     feeKey: r.feeKey,
     amount: r.amount,
+    lmsCharge: readLmsCharge(r.lmsCharge),
+    totalAmount: r.totalAmount ?? r.amount,
     currencyCode: r.currencyCode,
     status: r.status.toLowerCase() as Registration["status"],
     orderId: r.orderId,

@@ -1,3 +1,4 @@
+import { formatAmount } from "@/lib/lmsCharge";
 import { findCourseContent, parseCourseId, toCourseId } from "@/data/courses";
 import { getCourse } from "@/lib/citech";
 import { Navbar } from "@/components/Navbar";
@@ -234,6 +235,12 @@ export default async function CoursePage({ params }: PageProps) {
                                             </div>
                                         ) : (
                                             <span className="font-medium text-gray-900">Contact for details</span>
+                                        )}
+                                        {course.lmsCharge && (
+                                            <p className="mt-2 text-xs text-gray-500">
+                                                + {formatAmount(course.lmsCharge.amount, course.currencyCode ?? "LKR")} LMS charge
+                                                (US${course.lmsCharge.usd.toFixed(2)}), for the technical costs of the online learning system
+                                            </p>
                                         )}
                                     </div>
                                     <div className="text-sm">

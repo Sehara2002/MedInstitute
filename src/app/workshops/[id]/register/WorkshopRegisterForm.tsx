@@ -1,9 +1,10 @@
 "use client";
 import { useState } from "react";
+import { PriceBreakdown } from "@/components/PriceBreakdown";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { GlassCard } from "@/components/GlassCard";
-import { createBooking, formatWorkshopDate, formatWorkshopTime, formatFee, Workshop } from "@/lib/workshops";
+import { createBooking, formatWorkshopDate, formatWorkshopTime, Workshop } from "@/lib/workshops";
 
 const inputClass =
   "mt-1 block w-full rounded-md border border-gray-200 px-3 py-2 bg-white/60 focus:outline-none focus:ring-2 focus:ring-medical-green-200 focus:border-medical-green-500 transition";
@@ -75,9 +76,8 @@ export function WorkshopRegisterForm({ workshop }: { workshop: Workshop }) {
               {workshop.availableSlots} of {workshop.totalSlots}
             </span>
           </div>
-          <div className="flex justify-between gap-4 pt-2 border-t border-gray-200">
-            <span className="font-semibold text-gray-800">Fee</span>
-            <span className="font-extrabold text-medical-green-700">{formatFee(workshop.price, workshop.currencyCode)}</span>
+          <div className="pt-3 border-t border-gray-200">
+            <PriceBreakdown feeLabel="Fee" fee={workshop.price} charge={workshop.lmsCharge} currencyCode={workshop.currencyCode} />
           </div>
         </div>
 

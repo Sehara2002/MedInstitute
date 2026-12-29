@@ -1,3 +1,4 @@
+import { formatAmount } from "@/lib/lmsCharge";
 import Link from "next/link";
 import { Clock, ArrowRight, Video, Star, Flame } from "lucide-react";
 import { CourseCoverImage } from "@/components/CourseCoverImage";
@@ -95,6 +96,11 @@ export function CourseCard({ course }: CourseCardProps) {
                         <span className={cn("font-display text-xl font-extrabold", feeSaving !== null ? "text-rose-600" : "text-medical-green-700")}>
                             {fee.display}
                         </span>
+                        {course.lmsCharge && (
+                            <span className="w-full text-xs text-ink-500">
+                                + {formatAmount(course.lmsCharge.amount, course.currencyCode ?? "LKR")} LMS charge
+                            </span>
+                        )}
                     </div>
                 )}
 

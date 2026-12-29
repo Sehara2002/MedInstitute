@@ -2,6 +2,8 @@
 // CITech LMS — see src/lib/citech.ts. This file holds only what CITech does
 // not: the institute's own videos and brochures, attached to CITech courses.
 
+import type { LmsCharge } from "@/lib/lmsCharge";
+
 export interface Brochure {
     label: string;
     url: string;
@@ -51,6 +53,8 @@ export interface Course {
     offer: CourseOffer | null;
     currencyCode: string | null;
     fees: CourseFee[];
+    /** Added to whichever fee is chosen; null when none applies */
+    lmsCharge: LmsCharge | null;
     /** Paid, priced, and in the payment gateway's currency */
     acceptsOnlinePayment: boolean;
     curriculum: string[];
