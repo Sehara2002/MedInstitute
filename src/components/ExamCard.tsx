@@ -95,7 +95,8 @@ export function ExamCard({ exam }: ExamCardProps) {
           <span className="font-display text-2xl font-extrabold text-medical-green-700">{formatFee(exam.price, exam.currencyCode)}</span>
           {exam.price > 0 && <span className="text-xs text-ink-500"> per slot</span>}
           {exam.lmsCharge && (
-            <span className="block text-xs text-ink-500">+ {formatFee(exam.lmsCharge.amount, exam.currencyCode)} LMS charge</span>
+            <span className="block text-xs text-ink-500">+ {formatFee(exam.lmsCharge.amount, exam.currencyCode)} LMS charge{" "}
+              = <strong className="font-bold text-ink-800">{formatFee(exam.price + exam.lmsCharge.amount, exam.currencyCode)}</strong></span>
           )}
         </div>
       </div>

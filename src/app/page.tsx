@@ -1,3 +1,4 @@
+import { LMS_PORTAL_URL } from "@/lib/lmsPortal";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -40,7 +41,7 @@ const pathways = [
     cta: "See mock exams",
   },
   {
-    href: "https://lms.mrcgpfasttrack.com",
+    href: LMS_PORTAL_URL,
     icon: GraduationCap,
     title: "Enter the LMS portal",
     text: "Already enrolled? Continue your lessons, quizzes and practice questions.",

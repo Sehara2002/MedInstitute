@@ -98,7 +98,10 @@ export function CourseCard({ course }: CourseCardProps) {
                         </span>
                         {course.lmsCharge && (
                             <span className="w-full text-xs text-ink-500">
-                                + {formatAmount(course.lmsCharge.amount, course.currencyCode ?? "LKR")} LMS charge
+                                + {formatAmount(course.lmsCharge.amount, course.currencyCode ?? "LKR")} LMS charge ={" "}
+                                <strong className="font-bold text-ink-800">
+                                    {formatAmount(fee.amount + course.lmsCharge.amount, course.currencyCode ?? "LKR")}
+                                </strong>
                             </span>
                         )}
                     </div>

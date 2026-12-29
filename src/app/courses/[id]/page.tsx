@@ -54,6 +54,7 @@ export default async function CoursePage({ params }: PageProps) {
     }
 
     const course = lookup.course;
+    const currency = course.currencyCode ?? "LKR";
 
     return (
         <>
@@ -209,10 +210,11 @@ export default async function CoursePage({ params }: PageProps) {
                                                     return (
                                                         <div
                                                             key={fee.key}
-                                                            className={`flex items-center justify-between gap-2 rounded-xl px-3 py-2 ${
+                                                            className={`rounded-xl px-3 py-2 ${
                                                                 saving !== null ? "bg-rose-50/80 ring-1 ring-rose-100" : "bg-ink-50"
                                                             }`}
                                                         >
+                                                            <div className="flex items-center justify-between gap-2">
                                                             <span className="text-sm font-medium text-gray-700">
                                                                 {course.fees.length > 1 ? fee.label : "Tuition"}
                                                             </span>
@@ -229,6 +231,19 @@ export default async function CoursePage({ params }: PageProps) {
                                                                     </span>
                                                                 )}
                                                             </span>
+                                                            </div>
+                                                            {course.lmsCharge && (
+                                                                <>
+                                                                    <div className="mt-1 flex items-center justify-between gap-2 text-xs text-gray-600">
+                                                                        <span>+ LMS charge</span>
+                                                                        <span>{formatAmount(course.lmsCharge.amount, currency)}</span>
+                                                                    </div>
+                                                                    <div className="mt-1.5 flex items-center justify-between gap-2 border-t border-ink-200 pt-1.5 text-sm font-bold text-gray-900">
+                                                                        <span>Total to pay</span>
+                                                                        <span>{formatAmount(fee.amount + course.lmsCharge.amount, currency)}</span>
+                                                                    </div>
+                                                                </>
+                                                            )}
                                                         </div>
                                                     );
                                                 })}
@@ -238,8 +253,9 @@ export default async function CoursePage({ params }: PageProps) {
                                         )}
                                         {course.lmsCharge && (
                                             <p className="mt-2 text-xs text-gray-500">
-                                                + {formatAmount(course.lmsCharge.amount, course.currencyCode ?? "LKR")} LMS charge
-                                                (US${course.lmsCharge.usd.toFixed(2)}), for the technical costs of the online learning system
+                                                The LMS charge is US${course.lmsCharge.usd.toFixed(2)} at a rate of{" "}
+                                                {formatAmount(course.lmsCharge.rate, currency)}. It covers the technical costs of the online learning
+                                                system and is not part of the institute&apos;s fee.
                                             </p>
                                         )}
                                     </div>
